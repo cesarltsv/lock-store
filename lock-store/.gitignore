@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+coverage/
+reports/
+.stryker-tmp/
+
+.env/
+.env.*
+!.env.example
+
+.DS_store
+Thumb.db
+.idea/
+*.log
