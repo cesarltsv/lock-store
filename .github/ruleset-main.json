@@ -3,10 +3,7 @@
   "target": "branch",
   "enforcement": "active",
   "conditions": {
-    "ref_name": {
-      "include": ["~DEFAULT_BRANCH"],
-      "exclude": []
-    }
+    "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] }
   },
   "rules": [
     { "type": "deletion" },
@@ -14,11 +11,11 @@
     {
       "type": "pull_request",
       "parameters": {
-        "require_approving_review_count": 0,
-        "dismiss_stale_reviews_on_push": false,
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": false,
         "require_last_push_approval": false,
-        "require_review_thread_resolution": true,
+        "required_review_thread_resolution": true,
         "allowed_merge_methods": ["squash"]
       }
     },
