@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { HealthModule } from './health/health.module.js';
 
-
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -13,7 +12,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'lock-store',
     }),
     HealthModule,
-
   ],
   controllers: [],
   providers: [],

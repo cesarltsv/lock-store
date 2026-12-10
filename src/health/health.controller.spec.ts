@@ -1,13 +1,12 @@
-import { HealthController } from "./health.controller.js";
+import { HealthController } from './health.controller.js';
 
+describe('HealthController', () => {
+  it('Should return health check ok', () => {
+    const controller = new HealthController();
 
-describe("HealthController", () => {
-    it("Should return health check ok", () => {
-        const controller = new HealthController();
+    const result = controller.check();
 
-        const result = controller.check();
-
-        expect(result.status).toBe("ok");
-        expect(result.uptimeInSeconds).toBeGreaterThanOrEqual(0);
-    })
-})
+    expect(result.status).toBe('ok');
+    expect(result.uptimeInSeconds).toBeGreaterThanOrEqual(0);
+  });
+});

@@ -1,17 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [
-    "dist/**",
-    "coverage/**"
-  ],
+  "ignorePatterns": ["dist/**", "coverage/**"],
   "env": {
     "node": true
   },
-    "rules": {
+  "rules": {
     "typescript/no-explicit-any": "error",
     "typescript/no-floating-promises": "error",
     "typescript/consistent-type-imports": "error",
     "eslint/no-console": "error",
-    "eslint/eqeqeq": "error",
-  },
+    "eslint/eqeqeq": "error"
+  }
 }

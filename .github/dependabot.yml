@@ -1,6 +1,5 @@
-
 version: 2
-updates: 
+updates:
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -9,15 +8,18 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       nestjs:
-        patterns: ["@nestjs/*"]
-      vitest: 
-        patterns: ["vitest", "@vitest/*"]
-  
+        patterns: ['@nestjs/*']
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: 
+    schedule:
       interval: monthly
     commit-message:
       prefix: ci

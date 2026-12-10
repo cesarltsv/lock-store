@@ -1,6 +1,9 @@
 import { Test } from '@nestjs/testing';
 
-import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
+import {
+  FastifyAdapter,
+  type NestFastifyApplication,
+} from '@nestjs/platform-fastify';
 import { AppModule } from '../src/app.module.js';
 
 describe('AppController (e2e)', () => {
@@ -8,28 +11,25 @@ describe('AppController (e2e)', () => {
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
-      imports: [AppModule]
+      imports: [AppModule],
     }).compile();
 
     app = moduleRef.createNestApplication<NestFastifyApplication>(
-      new FastifyAdapter()
+      new FastifyAdapter(),
     );
 
     await app.init();
     await app.getHttpAdapter().getInstance().ready();
-
   });
 
   afterAll(async () => {
     await app.close();
   });
 
-  it("Should return 200 with status ok", async () => {
-    const response = await app.inject({ method: "GET", url: "/health"});
+  it('Should return 200 with status ok', async () => {
+    const response = await app.inject({ method: 'GET', url: '/health' });
 
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toMatchObject({ status: "ok" });
-  })
-
-  
+    expect(response.json()).toMatchObject({ status: 'ok' });
+  });
 });
