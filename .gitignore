@@ -6,7 +6,7 @@ coverage/
 reports/
 .stryker-tmp/
 
-.env/
+.env
 .env.*
 !.env.example
 
